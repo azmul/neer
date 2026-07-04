@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "appTitle": "Neer",
+  "@appTitle": {
+    "description": "Application title / brand name"
+  },
+  "genericError": "Something went wrong.",
+  "genericErrorHint": "Please try again in a moment.",
+  "retry": "Try again"
+}

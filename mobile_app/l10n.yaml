@@ -1,0 +1,6 @@
+# Configuration for Flutter's gen-l10n. ARB files live in lib/l10n;
+# `AppLocalizations` is generated into the package.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations

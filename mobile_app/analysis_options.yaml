@@ -1,0 +1,20 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    # Generated code — not hand-maintained.
+    - "**/*.g.dart"
+    - "lib/l10n/app_localizations*.dart"
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    # Allow `const` suggestions to remain hints, not blockers.
+    prefer_const_constructors: ignore
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    require_trailing_commas: true
+    avoid_print: true
+    sort_child_properties_last: true

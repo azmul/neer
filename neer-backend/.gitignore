@@ -1,0 +1,25 @@
+# Compiled binaries
+/bin/
+*.exe
+*.test
+*.out
+
+# Local secrets / env
+.env
+.env.local
+*.pem
+*.key
+
+# Coverage
+coverage.out
+coverage.html
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Docker volumes
+/deploy/data/

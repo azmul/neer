@@ -1,0 +1,71 @@
+# Local development stack: Postgres + MinIO.
+#
+# Migrations under ../migrations/ are auto-applied on the first Postgres
+# boot (the official image runs every *.sql / *.sh in /docker-entrypoint-initdb.d/
+# in lexical order).  Same trick for seed data under ../seed/.
+#
+# To re-apply migrations from scratch:
+#   make dev-down && docker volume rm neer-backend_pg-data && make dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: neer-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: neer
+      POSTGRES_PASSWORD: neer
+      POSTGRES_DB: neer
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      # Mounted alphabetically — schema first (0001_...), seed next (9000_...).
+      - ../migrations:/docker-entrypoint-initdb.d/01-migrations:ro
+      - ../seed:/docker-entrypoint-initdb.d/02-seed:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neer -d neer"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:RELEASE.2024-09-13T20-26-02Z
+    container_name: neer-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: neeradmin
+      MINIO_ROOT_PASSWORD: neeradmin
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"  # S3 API
+      - "9001:9001"  # Web console (http://localhost:9001)
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # One-shot: create the reports bucket so the API can issue presigned PUTs.
+  minio-init:
+    image: minio/mc:RELEASE.2024-09-09T07-53-10Z
+    container_name: neer-minio-init
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set neer http://minio:9000 neeradmin neeradmin >/dev/null 2>&1; do
+        echo 'waiting for minio…'; sleep 1;
+      done;
+      mc mb -p neer/neer-reports || true;
+      mc anonymous set none neer/neer-reports || true;
+      echo 'minio: bucket neer-reports ready';
+      "
+    restart: "no"
+
+volumes:
+  pg-data:
+  minio-data:

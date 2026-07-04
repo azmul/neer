@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* নীড় design tokens — mirrors mobile_app/lib/core/theme (single source: the
+   prototype). Use as Tailwind utilities: bg-pine, text-ink-soft, border-line… */
+@theme {
+  --color-pine: #1f4d42;
+  --color-pine-deep: #163a32;
+  --color-pine-grad: #28604f;
+  --color-sage: #7ba693;
+  --color-sage-soft: #d9e7df;
+  --color-apricot: #ee9f6f;
+  --color-apricot-soft: #f8e2d2;
+  --color-apricot-ink: #3a2113;
+  --color-warm: #b5632e;
+  --color-cream: #fbf7f0;
+  --color-blush: #f6ece3;
+  --color-line: #e6ddd1;
+  --color-ink: #1a2421;
+  --color-ink-soft: #5a6b63;
+  --color-on-dark: #eaf2ee;
+  --color-on-dark-soft: #bcd2c8;
+  --color-call-end: #d9534f;
+
+  --font-display: var(--font-tiro), serif;
+  --font-body: var(--font-hind), sans-serif;
+}
+
+html {
+  background: #efe9df; /* page backdrop behind the app column */
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+/* The centered "app column" — mobile-parity layout on any screen size. */
+.app-column {
+  max-width: 430px;
+  margin-inline: auto;
+  min-height: 100dvh;
+  background: var(--color-cream);
+  box-shadow: 0 0 40px rgb(31 77 66 / 0.08);
+  position: relative;
+}
+
+/* Header gradients from the prototype. */
+.grad-header {
+  background: linear-gradient(160deg, var(--color-pine), var(--color-pine-grad));
+}
+.grad-call {
+  background: linear-gradient(175deg, var(--color-pine-deep), var(--color-pine));
+}
+.grad-result {
+  background: linear-gradient(160deg, var(--color-pine-deep), var(--color-pine-grad));
+}
+
+/* Soft entrance used across lists (mobile's FadeSlideIn). */
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in {
+  animation: fade-slide-in 0.35s ease-out both;
+}

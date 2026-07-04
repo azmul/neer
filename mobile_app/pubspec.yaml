@@ -1,0 +1,58 @@
+name: neer
+description: "নীড় — a privacy-first fertility-care app for Bangladeshi couples (UI prototype, mock data)."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  # Color.withValues(...) and CardThemeData require Flutter 3.27+ / Dart 3.6+.
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Localization (gen-l10n) — foundation for multi-language support
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  # State management (preferred per spec)
+  flutter_riverpod: ^2.6.1
+
+  # Declarative navigation with a persistent bottom-nav shell
+  go_router: ^14.6.2
+
+  # Runtime Bengali fonts: Tiro Bangla (display) + Hind Siliguri (body)
+  google_fonts: ^6.2.1
+
+  # REST client for the Gin backend
+  http: ^1.2.2
+
+  # Encrypted (Keychain/Keystore) storage for the auth token
+  flutter_secure_storage: ^9.2.2
+
+  # Daily.co native video calling (Android/iOS)
+  daily_flutter: ^0.38.0
+
+  # File picking + multipart content types for report uploads
+  file_picker: ^8.1.2
+  http_parser: ^4.0.2
+
+  # JSON (de)serialization annotations for generated model code
+  json_annotation: ^4.9.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+
+  # Codegen for model fromJson/toJson
+  build_runner: ^2.4.13
+  json_serializable: ^6.8.0
+
+flutter:
+  uses-material-design: true
+  generate: true # enables gen-l10n (see l10n.yaml)

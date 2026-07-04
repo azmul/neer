@@ -1,0 +1,1054 @@
+basePath: /api/v1
+definitions:
+  dto.Appointment:
+    properties:
+      doctorId:
+        type: string
+      doctorName:
+        type: string
+      fee:
+        type: integer
+      id:
+        type: string
+      mode:
+        type: string
+      slotId:
+        type: string
+      slotLabel:
+        type: string
+      status:
+        type: string
+    type: object
+  dto.Article:
+    properties:
+      bannerHook:
+        type: string
+      blocks:
+        items:
+          $ref: '#/definitions/dto.ArticleBlock'
+        type: array
+      excerpt:
+        type: string
+      gradient:
+        items:
+          type: string
+        type: array
+      id:
+        type: string
+      tag:
+        type: string
+      title:
+        type: string
+    type: object
+  dto.ArticleBlock:
+    properties:
+      isHeading:
+        type: boolean
+      text:
+        type: string
+    type: object
+  dto.AuthResponse:
+    properties:
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/dto.AuthUser'
+    type: object
+  dto.AuthUser:
+    properties:
+      id:
+        type: string
+      phone:
+        type: string
+      role:
+        type: string
+    type: object
+  dto.BookRequest:
+    properties:
+      doctorId:
+        example: farhana
+        type: string
+      mode:
+        example: audio
+        type: string
+      slotId:
+        example: s3
+        type: string
+    type: object
+  dto.CallSession:
+    properties:
+      live:
+        type: boolean
+      roomUrl:
+        type: string
+      token:
+        type: string
+    type: object
+  dto.ChatMessage:
+    properties:
+      fromMe:
+        type: boolean
+      id:
+        type: string
+      text:
+        type: string
+      time:
+        type: string
+    type: object
+  dto.ChatReplyRequest:
+    properties:
+      text:
+        example: ঠিক আছে
+        type: string
+      turn:
+        example: 0
+        type: integer
+    type: object
+  dto.ChatReplyResponse:
+    properties:
+      text:
+        type: string
+      time:
+        example: এখন
+        type: string
+    type: object
+  dto.ChatResponse:
+    properties:
+      coordinatorName:
+        type: string
+      coordinatorStatus:
+        type: string
+      messages:
+        items:
+          $ref: '#/definitions/dto.ChatMessage'
+        type: array
+      replies:
+        items:
+          type: string
+        type: array
+    type: object
+  dto.Clinic:
+    properties:
+      emoji:
+        type: string
+      facts:
+        items:
+          $ref: '#/definitions/dto.ClinicFact'
+        type: array
+      id:
+        type: string
+      location:
+        type: string
+      name:
+        type: string
+      verified:
+        type: boolean
+    type: object
+  dto.ClinicFact:
+    properties:
+      label:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.ClinicsResponse:
+    properties:
+      clinics:
+        items:
+          $ref: '#/definitions/dto.Clinic'
+        type: array
+      transparency:
+        type: string
+    type: object
+  dto.DailyLog:
+    properties:
+      date:
+        type: string
+      id:
+        type: string
+      mood:
+        type: string
+      note:
+        type: string
+      symptoms:
+        items:
+          type: string
+        type: array
+    type: object
+  dto.DailyLogRequest:
+    properties:
+      date:
+        example: "2026-07-02"
+        type: string
+      mood:
+        example: hopeful
+        type: string
+      note:
+        type: string
+      symptoms:
+        items:
+          type: string
+        type: array
+    type: object
+  dto.Doctor:
+    properties:
+      bmdcReg:
+        type: string
+      emoji:
+        type: string
+      experienceYears:
+        type: integer
+      id:
+        type: string
+      name:
+        type: string
+      rating:
+        type: number
+      specialty:
+        type: string
+    type: object
+  dto.ErrorResponse:
+    properties:
+      error:
+        type: string
+      requestId:
+        type: string
+    type: object
+  dto.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+  dto.JourneyStep:
+    properties:
+      description:
+        type: string
+      route:
+        type: string
+      status:
+        type: string
+      tag:
+        type: string
+      title:
+        type: string
+    type: object
+  dto.LabTest:
+    properties:
+      defaultSelected:
+        type: boolean
+      description:
+        type: string
+      id:
+        type: string
+      price:
+        type: integer
+      title:
+        type: string
+    type: object
+  dto.Medication:
+    properties:
+      emoji:
+        type: string
+      instructions:
+        type: string
+      name:
+        type: string
+    type: object
+  dto.Medication2:
+    properties:
+      emoji:
+        type: string
+      id:
+        type: string
+      instructions:
+        type: string
+      name:
+        type: string
+      takenToday:
+        type: integer
+      times:
+        items:
+          type: string
+        type: array
+    type: object
+  dto.MedicationsResponse:
+    properties:
+      adherencePct:
+        description: last 7 days, 0..100
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/dto.Medication2'
+        type: array
+    type: object
+  dto.OTPRequest:
+    properties:
+      phone:
+        example: "+8801700000000"
+        type: string
+    type: object
+  dto.OTPResponse:
+    properties:
+      devCode:
+        type: string
+      message:
+        example: OTP sent
+        type: string
+    type: object
+  dto.Package:
+    properties:
+      badge:
+        type: string
+      description:
+        type: string
+      featured:
+        type: boolean
+      features:
+        items:
+          type: string
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      period:
+        type: string
+      price:
+        type: integer
+    type: object
+  dto.Prescription:
+    properties:
+      bmdcReg:
+        type: string
+      consultationNo:
+        type: string
+      date:
+        type: string
+      doctorCredentials:
+        type: string
+      doctorName:
+        type: string
+      medications:
+        items:
+          $ref: '#/definitions/dto.Medication'
+        type: array
+      nextCall:
+        type: string
+      signature:
+        type: string
+      title:
+        type: string
+    type: object
+  dto.QuizQuestion:
+    properties:
+      options:
+        items:
+          type: string
+        type: array
+      question:
+        type: string
+      reassure:
+        type: string
+      subtitle:
+        type: string
+    type: object
+  dto.ReportFile:
+    properties:
+      date:
+        type: string
+      emoji:
+        type: string
+      fileUrl:
+        description: relative path to fetch the file, if uploaded
+        type: string
+      id:
+        type: string
+      pages:
+        type: integer
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  dto.ReportsResponse:
+    properties:
+      files:
+        items:
+          $ref: '#/definitions/dto.ReportFile'
+        type: array
+      note:
+        type: string
+    type: object
+  dto.TimeSlot:
+    properties:
+      available:
+        type: boolean
+      id:
+        type: string
+      label:
+        type: string
+    type: object
+  dto.Today:
+    properties:
+      checkedInToday:
+        type: boolean
+      journeyHint:
+        type: string
+      medsDue:
+        type: integer
+      medsTaken:
+        type: integer
+      nextAppointment:
+        $ref: '#/definitions/dto.Appointment'
+    type: object
+  dto.UserProfile:
+    properties:
+      activePackage:
+        type: string
+      anonId:
+        type: string
+      daysLeft:
+        type: integer
+      greetingName:
+        type: string
+      inviteCode:
+        type: string
+      packagePrice:
+        type: string
+    type: object
+  dto.VerifyRequest:
+    properties:
+      code:
+        example: "123456"
+        type: string
+      phone:
+        example: "+8801700000000"
+        type: string
+    type: object
+info:
+  contact: {}
+  description: |-
+    REST API for the নীড় fertility-care app (Gin + GORM + PostgreSQL).
+    Auth: POST /auth/request-otp then /auth/verify-otp to get a token, then click "Authorize" and paste `Bearer <token>`.
+  title: নীড় (Neer) Backend API
+  version: "1.0"
+paths:
+  /appointments:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.Appointment'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List the user's appointments
+      tags:
+      - booking
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Doctor + slot + mode
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.BookRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.Appointment'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Book a consultation (persists a real appointment)
+      tags:
+      - booking
+  /appointments/{id}:
+    delete:
+      parameters:
+      - description: Appointment id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Cancel an appointment
+      tags:
+      - booking
+  /appointments/{id}/call:
+    post:
+      description: Returns a Daily.co room URL + meeting token (creates the room on
+        first join).
+      parameters:
+      - description: Appointment id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CallSession'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Start/join the video consultation for an appointment
+      tags:
+      - booking
+  /articles:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.Article'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List educational articles
+      tags:
+      - content
+  /articles/{id}:
+    get:
+      parameters:
+      - description: Article id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Article'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get a single article by id
+      tags:
+      - content
+  /auth/me:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AuthUser'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Current authenticated user
+      tags:
+      - auth
+  /auth/request-otp:
+    post:
+      consumes:
+      - application/json
+      description: Generates a 6-digit code. In dev mode it is returned in `devCode`
+        and logged; in production it would be sent via SMS.
+      parameters:
+      - description: Phone number
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.OTPRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.OTPResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "429":
+          description: Too Many Requests
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Request a one-time login code
+      tags:
+      - auth
+  /auth/verify-otp:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Phone + code
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.VerifyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Verify a code and receive an access token
+      tags:
+      - auth
+  /chat:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ChatResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get the user's care-coordinator thread
+      tags:
+      - chat
+  /chat/reply:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: User message + turn index
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ChatReplyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ChatReplyResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Send a message and get the next coordinator reply
+      tags:
+      - chat
+  /clinics:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ClinicsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List verified clinics plus the transparency banner
+      tags:
+      - catalog
+  /doctors:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.Doctor'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List specialists
+      tags:
+      - booking
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.HealthResponse'
+      summary: Liveness probe
+      tags:
+      - system
+  /journey:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.JourneyStep'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List fertility-journey timeline steps
+      tags:
+      - catalog
+  /logs:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.DailyLog'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List the user's daily check-ins
+      tags:
+      - journal
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Check-in
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.DailyLogRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.DailyLog'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Record a daily symptom/mood check-in
+      tags:
+      - journal
+  /medications:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.MedicationsResponse'
+      security:
+      - BearerAuth: []
+      summary: List medication reminders with today's taken count + adherence
+      tags:
+      - medications
+  /medications/{id}/taken:
+    post:
+      parameters:
+      - description: Reminder id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Medication2'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Mark a medication dose taken for today
+      tags:
+      - medications
+  /packages:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.Package'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List subscription packages
+      tags:
+      - catalog
+  /prescription:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Prescription'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get the user's digital e-prescription
+      tags:
+      - records
+  /profile:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UserProfile'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get the user's profile
+      tags:
+      - account
+  /quiz:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.QuizQuestion'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List screening-quiz questions
+      tags:
+      - content
+  /reports:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ReportsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List the user's uploaded reports plus the doctor's note
+      tags:
+      - records
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: Report file
+        in: formData
+        name: file
+        required: true
+        type: file
+      - description: Title
+        in: formData
+        name: title
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.ReportFile'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Upload a report file (PDF/JPG/PNG)
+      tags:
+      - records
+  /reports/{id}/file:
+    get:
+      parameters:
+      - description: Report id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Download a report's uploaded file
+      tags:
+      - records
+  /slots:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.TimeSlot'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List consultation time slots
+      tags:
+      - booking
+  /tests:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.LabTest'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List recommended diagnostic tests
+      tags:
+      - catalog
+  /today:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Today'
+      security:
+      - BearerAuth: []
+      summary: 'Home aggregate: check-in status, meds due/taken, next appointment'
+      tags:
+      - home
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
